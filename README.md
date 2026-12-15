@@ -1,44 +1,114 @@
-# Swiggy Food Delivery Analytics | MySQL & Excel
+# 🍔 Swiggy Food Delivery – End-to-End Data Analytics Project
 
-Independent portfolio project using a third-party educational dataset, not an official Swiggy report. Analysis covers January–August 2025.
+## 📌 Project Overview
 
-## Objective
-Reproduce an existing Excel dashboard in MySQL, verify the data, and analyze price-based sales proxies, dish records, ratings, monthly growth, food type, and geographic and category performance.
+This project focuses on analyzing Swiggy food delivery data using **MySQL and Microsoft Excel** to uncover meaningful business insights related to restaurant performance, food categories, customer ratings, and sales.
 
-## Workflow
-Raw Excel → CSV staging → MySQL data-quality checks → cleaned SQL view → SQL business analysis → Excel dashboard → GitHub documentation.
+The project demonstrates practical data analytics skills, including data cleaning, data transformation, SQL querying, business analysis, and dashboard development.
 
-## Dataset
-- 197,430 rows, 10 original fields; 28 states, 28 cities and 993 distinct restaurant names.
-- `source_row_id` is a generated row-position identifier used to match the Excel food labels. It is not an order ID.
-- `food_type_labels.csv` preserves the labels from the cleaned Excel workbook. The original classification rule is not available and the labels have not been independently validated.
-- Order date is exported as ISO YYYY-MM-DD; price and rating use two decimal places for database import.
-- Source: educational dataset downloaded from a YouTube channel; original URL, publisher and redistribution license still need to be confirmed. Do not publish the full data, derived label file, or workbook containing the data unless redistribution is authorized. Use a schema, SQL, aggregated results, and a dashboard screenshot where sharing is permitted. No original workbook is included in this starter archive.
+## 🎯 Project Objectives
 
-## Reproduce in MySQL 8.0+
-1. Open `sql/01_create_database.sql` in MySQL Workbench and execute it.
-2. Under SCHEMAS, refresh `swiggy_analytics`. Right-click `swiggy_raw` → Table Data Import Wizard. Select `data/swiggy_raw.csv`, use existing table, ensure UTF-8, comma separator and header row. Check column mapping and import.
-3. Repeat for `food_type_labels` using `data/food_type_labels.csv`. Do not import either file twice.
-4. Run `02_data_quality.sql`. Confirm both counts are 197,430 and label mismatches are zero. Review repeats, but do not delete them without a business identifier.
-5. Run `03_clean_data.sql` to build a non-destructive cleaned view.
-6. Run `04_business_analysis.sql` and compare output against `docs/validation.md`. Save SQL result screenshots if desired.
-7. Keep the original Excel dashboard as a separate artifact; export a screenshot for GitHub if permitted. Optionally rebuild or refresh a dashboard from SQL later. The existing dashboard has not yet been connected to MySQL.
+- Analyze food delivery and restaurant performance.
+- Identify popular food categories and cuisines.
+- Evaluate restaurant ratings and customer preferences.
+- Analyze sales and average order values.
+- Identify business trends through SQL queries.
+- Build an interactive Excel dashboard.
 
-## Key findings (verified from supplied workbooks)
-| Metric | Result |
-|---|---:|
-| Price sum (sales proxy) | ₹53,012,505.77 |
-| Dish records (order proxy) | 197,430 |
-| Average rating | 4.34 |
-| Average record price (AOV proxy) | ₹268.51 |
-| August vs July growth | 2.11% |
-| Veg sales contribution | 64.58% |
-| Non-Veg sales contribution | 35.42% |
+## 📊 Dataset Information
 
-Bengaluru leads cities by price sum (₹5,456,798.41); January has the highest monthly price sum (₹6,825,186.03); Saturday has the highest weekday price sum and record count (₹7,782,935.40; 28,938 records). Q3 is incomplete (July and August only).
+- **Total Records:** 197,430
+- **Dataset Period:** January – August 2025
+- **Data Type:** Food Delivery and Restaurant Analytics
+- **Database:** MySQL
 
-## Limitations
-The dataset contains no order ID, customer ID, quantity, transaction status or delivery measures. A row cannot be verified as a completed order. SUM(price_inr) is not verified revenue, and AOV is a proxy. Ratings are simple row-level averages, not weighted by rating count. Keep all rows for Excel reconciliation; repeated records may be legitimate. SQL is supplied as a starter and has not been executed against a live MySQL instance in this environment.
+## 🛠️ Tools & Technologies
 
-## Tools
-MySQL 8.0+, MySQL Workbench, Microsoft Excel (Power Query / PivotTables / Charts / Slicers), GitHub.
+| Tool | Purpose |
+|---|---|
+| MySQL | Data cleaning, transformation and analysis |
+| Microsoft Excel | Data exploration and interactive dashboard |
+| SQL | Business queries and insights |
+
+## 🗂️ Project Structure
+
+```text
+Swiggy-End-to-End-Data-Analytics-Project/
+│
+├── Dataset/
+├── SQL/
+├── Dashboard/
+├── Screenshots/
+├── Documentation/
+└── README.md
+```
+
+## 🧹 Data Preparation & Cleaning
+
+- Imported raw dataset into MySQL.
+- Created separate tables for raw data and food type labels.
+- Validated records and data quality.
+- Created a cleaned SQL view using LEFT JOIN.
+- Standardized food category labels.
+- Derived additional date-related fields for analysis.
+
+## 🔍 SQL Analysis
+
+Performed business analysis using:
+
+- Aggregate Functions
+- GROUP BY and ORDER BY
+- Joins
+- Subqueries
+- Common Table Expressions (CTEs)
+- Window Functions
+- Date Functions
+- CASE Statements
+
+Developed 20 business analysis queries to explore different aspects of food delivery performance.
+
+## 📈 Excel Dashboard
+
+Developed an interactive Excel dashboard featuring:
+
+- KPI reporting
+- Pivot Tables
+- Pivot Charts
+- Interactive Slicers
+- Sales and restaurant analysis
+- Food category analysis
+
+## 💡 Key Business Insights
+
+The analysis explores:
+
+- Top-performing food delivery locations.
+- Restaurant sales performance.
+- Popular food categories.
+- Customer rating patterns.
+- Average order value.
+- Restaurant and cuisine performance.
+
+## 📚 Skills Demonstrated
+
+- SQL Data Analysis
+- MySQL Database Management
+- Data Cleaning and Transformation
+- Business Intelligence
+- Microsoft Excel
+- Dashboard Development
+- Data Visualization
+- Analytical Thinking
+
+## 👨‍💻 Author
+
+**Shaik Subhahan Vali**
+
+Aspiring Data Analyst | SQL | MySQL | Advanced Excel | Power BI | Tableau
+
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/shaik-subhahan-vali-2927bb427)
+- GitHub: [Visit my GitHub Profile](https://github.com/shaiksubhahanvali)
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository!
